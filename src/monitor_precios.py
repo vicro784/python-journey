@@ -1,4 +1,4 @@
-import json
+﻿import json
 import time
 import random
 from datetime import datetime
@@ -9,9 +9,9 @@ DB_FILE = "historial_precios.json"
 def simular_obtener_precio_web(url):
     """
     Simula el scraping de una web. 
-    En el futuro, aquí usarás BeautifulSoup o Selenium.
+    En el futuro, aquÃ­ usarÃ¡s BeautifulSoup o Selenium.
     """
-    # Simulamos una fluctuación de precio entre $15,000 y $20,000
+    # Simulamos una fluctuaciÃ³n de precio entre $15,000 y $20,000
     return round(random.uniform(15000, 20000), 2)
 
 def cargar_historial():
@@ -27,33 +27,34 @@ def guardar_historial(historial):
 
 def monitorear():
     productos = {
-        "iPhone 15": "https://tienda.com/iphone15",
-        "Laptop Gamer": "https://tienda.com/laptop",
-        "Audífonos Pro": "https://tienda.com/audifonos"
+        "iPhone 15": {"url": "https://tienda.com/iphone15", "objetivo": 17000},
+        "Laptop Gamer": {"url": "https://tienda.com/laptop", "objetivo": 18000},
+        "Audifonos Pro": {"url": "https://tienda.com/audifonos", "objetivo": 2000}
     }
     
-    umbral_alerta = 17000.00 # Queremos saber si baja de 17k
+
     historial = cargar_historial()
     ahora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     
     print(f"\n--- INICIANDO MONITOREO ({ahora}) ---")
-    print(f"Buscando ofertas por debajo de: ${umbral_alerta:,.2f}\n")
-
-    for nombre, url in productos.items():
+    
+    for nombre, datos in productos.items():
+        url = datos["url"]
+        umbral_alerta = datos["objetivo"]
         precio_actual = simular_obtener_precio_web(url)
         precio_anterior = historial.get(nombre, {}).get("ultimo_precio", 0)
         
         print(f"Checking {nombre}...")
         print(f"  Precio actual: ${precio_actual:,.2f}")
 
-        # Lógica de Alerta
+        # LÃ³gica de Alerta
         if precio_actual < umbral_alerta:
-            print(f"  🔥 ¡OFERTA DETECTADA! {nombre} está en ${precio_actual:,.2f}")
+            print(f"  ðŸ”¥ Â¡OFERTA DETECTADA! {nombre} estÃ¡ en ${precio_actual:,.2f}")
         
-        # Lógica de Cambio de Precio
+        # LÃ³gica de Cambio de Precio
         if precio_anterior != 0 and precio_actual < precio_anterior:
             ahorro = precio_anterior - precio_actual
-            print(f"  📉 ¡Bajo de precio! Ahorraste ${ahorro:,.2f} respecto a la última vez.")
+            print(f"  ðŸ“‰ Â¡Bajo de precio! Ahorraste ${ahorro:,.2f} respecto a la Ãºltima vez.")
         
         # Actualizar historial
         historial[nombre] = {
