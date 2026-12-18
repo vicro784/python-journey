@@ -5,8 +5,8 @@ from datetime import datetime
 def obtener_clima():
     # Usaremos una API pública y gratuita de clima (Open-Meteo para CDMX por defecto)
     # Latitud y Longitud de Ciudad de México
-    lat = 19.43
-    lon = -99.13
+    lat = 19.71
+    lon = -99.22
     url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
 
     print("Consultando datos meteorológicos en la web...")
@@ -21,7 +21,7 @@ def obtener_clima():
         viento = clima_actual["windspeed"]
         hora = clima_actual["time"]
 
-        resultado = f"[{hora}] Clima en CDMX -> Temperatura: {temperatura}°C | Viento: {viento} km/h\n"
+        resultado = f"[{hora}] Clima en Tepozotlan -> Temperatura: {temperatura}°C | Viento: {viento} km/h\n"
         
         print(resultado)
 

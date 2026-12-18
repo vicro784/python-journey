@@ -5,3 +5,4 @@ venv/
 .venv/
 gastos.csv
 tareas.json
+clima_log.txt
