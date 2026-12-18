@@ -6,7 +6,7 @@ def buscar_leads_profesional():
       "engine": "google_maps",
       "q": "inmobiliarias en CDMX",
       "type": "search",
-      "api_key": "" 
+      "api_key": "5ae4e95c4eaef3858db70878045955024dcca5d2aa867a36565cbaccb468da18" 
     }
 
     print("Consultando datos profesionales de Google Maps...")
