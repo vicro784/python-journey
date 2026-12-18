@@ -1,4 +1,4 @@
-import os
+
 import shutil
 from pathlib import Path
 
@@ -9,12 +9,12 @@ def organizar_archivos():
         return
 
     categorias = {
-        "Imágenes": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
+        "Imagenes": [".jpg",".heic",".avif",".jpeg", ".png", ".gif", ".webp", ".svg"],
         "Documentos": [".pdf", ".doc", ".docx", ".txt", ".md", ".rtf"],
         "Videos": [".mp4", ".mov", ".avi", ".mkv", ".webm"],
         "Audio": [".mp3", ".wav", ".flac", ".ogg"],
         "Archivos": [".zip", ".rar", ".7z", ".tar", ".gz"],
-        "Código": [".py", ".js", ".ts", ".jsx", ".tsx", ".html", ".css", ".json", ".sql"],
+        "Codigo": [".py", ".js", ".ts", ".jsx", ".tsx", ".html", ".css", ".json", ".sql"],
         "Datos": [".csv", ".xlsx", ".xls", ".xml"],
     }
 
