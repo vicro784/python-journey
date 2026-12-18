@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 
 def cargar_tareas():
@@ -17,7 +17,7 @@ def mostrar_menu():
     print("2. Agregar tarea")
     print("3. Marcar tarea como completada")
     print("4. Salir")
-    return input("Elige una opción: ")
+    return input("Elige una opciÃ³n: ")
 
 def main():
     tareas = cargar_tareas()
@@ -44,19 +44,23 @@ def main():
             if not tareas:
                 print("No hay tareas para marcar.")
                 continue
-            idx = int(input("Número de tarea: ")) - 1
+            try:
+                idx = int(input("NÃºmero de tarea: ")) - 1
+            except ValueError:
+                print("Escribe un numero, no letras.")
+                continue
             if 0 <= idx < len(tareas):
                 tareas[idx]["completada"] = True
                 guardar_tareas(tareas)
                 print("Tarea marcada como completada.")
-            else:
-                print("Número no válido.")
+            else: 
+                print("NÃºmero no vÃ¡lido.")
                 
         elif opcion == "4":
             print("Saliendo...")
             break
         else:
-            print("Opción no válida.")
+            print("OpciÃ³n no vÃ¡lida.")
 
 if __name__ == "__main__":
     main()
