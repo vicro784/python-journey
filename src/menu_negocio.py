@@ -8,10 +8,9 @@ while True:
     print("3. Marcar pedido entregado")
     print("4. Revisar inventario")
     print("5. Generar cotizacion")
+    print("6. Reporte de ventas")
     print("0. Salir")
-
     opcion = input("\nElige una opcion: ")
-
     if opcion == "1":
         subprocess.run([sys.executable, "src/recordatorios_pedidos.py"])
     elif opcion == "2":
@@ -22,6 +21,8 @@ while True:
         subprocess.run([sys.executable, "src/revisar_inventario.py"])
     elif opcion == "5":
         subprocess.run([sys.executable, "src/generar_cotizacion.py"])
+    elif opcion == "6":
+        subprocess.run([sys.executable, "src/reporte_ventas.py"])
     elif opcion == "0":
         print("Saliendo...")
         break
