@@ -62,3 +62,22 @@ with tab3:
     for p in atrasados:
         mensajes.append(f"Hola {p['cliente']}, tu pedido de {p['producto']} estaba para el {p['fecha_entrega']}. ¿Quieres que lo reagendemos?")
     st.text_area("Mensajes listos para copiar", "\n".join(mensajes), height=160)
+
+st.sidebar.header("Agregar pedido")
+with st.sidebar.form("agregar_pedido"):
+    cliente = st.text_input("Cliente")
+    producto = st.text_input("Producto")
+    fecha_entrega = st.date_input("Fecha de entrega", value=manana)
+    telefono = st.text_input("Telefono")
+    monto = st.number_input("Monto", min_value=0.0, step=10.0)
+    guardar = st.form_submit_button("Guardar pedido")
+
+if guardar:
+    if cliente and producto:
+        with Path("data/pedidos.csv").open("a", newline="", encoding="utf-8") as f:
+            escritor = csv.writer(f)
+            escritor.writerow([cliente, producto, fecha_entrega.isoformat(), "pendiente", telefono, monto])
+        st.success("Pedido guardado")
+        st.rerun()
+    else:
+        st.error("Falta cliente o producto")
