@@ -156,3 +156,12 @@ if inventario:
 
 st.download_button("Descargar pedidos CSV", Path("data/pedidos.csv").read_bytes(), file_name="pedidos.csv", mime="text/csv")
 st.download_button("Descargar inventario CSV", Path("data/inventario.csv").read_bytes(), file_name="inventario.csv", mime="text/csv")
+
+st.header("Buscar pedido")
+busqueda = st.text_input("Cliente o producto")
+if busqueda:
+    encontrados = [p for p in pedidos if busqueda.lower() in p["cliente"].lower() or busqueda.lower() in p["producto"].lower()]
+    if encontrados:
+        st.dataframe(encontrados, use_container_width=True)
+    else:
+        st.info("No se encontraron pedidos")
