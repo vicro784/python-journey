@@ -1,5 +1,5 @@
-﻿cliente,producto,fecha_entrega,estado,telefono,monto
-Ana,Pastel de chocolate,2026-12-18,pendiente,5500000001,450
+cliente,producto,fecha_entrega,estado,telefono,monto
+Ana,Pastel de chocolate,2026-12-18,entregado,5500000001,450
 Luis,Docena de donas,2026-12-19,pendiente,5500000002,280
 María,Caja de galletas,2026-12-17,pendiente,5500000003,320
 Pedro,Café para oficina,2026-12-21,pendiente,5500000004,600
