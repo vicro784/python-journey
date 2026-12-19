@@ -10,6 +10,7 @@ while True:
     print("5. Generar cotizacion")
     print("6. Reporte de ventas")
     print("7. Tablero del negocio")
+    print("8. Resumen para el dueno")
     print("0. Salir")
     opcion = input("\nElige una opcion: ")
     if opcion == "1":
@@ -26,6 +27,8 @@ while True:
         subprocess.run([sys.executable, "src/reporte_ventas.py"])
     elif opcion == "7":
         subprocess.run([sys.executable, "src/tablero_negocio.py"])
+    elif opcion == "8":
+        subprocess.run([sys.executable, "src/resumen_dueno.py"])
     elif opcion == "0":
         print("Saliendo...")
         break
