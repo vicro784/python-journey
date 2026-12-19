@@ -1,21 +1,50 @@
-# Python Journey
+﻿# Python Journey
 
-Estoy aprendiendo Python construyendo herramientas de automatizacion para negocios paso a paso.
+Estoy aprendiendo Python construyendo herramientas reales para negocios, paso a paso.
 
-## Objetivo
+## Proyecto 1: Sistema de pedidos para negocios
 
-Crear proyectos reales que ahorren tiempo a negocios: pedidos, inventario, cotizaciones, datos y reportes.
+Herramienta para negocios que reciben pedidos por encargo.
 
-## Sistema para negocios
+- Recordatorios de pedidos atrasados, de hoy y de manana
+- Agregar pedidos y marcar entregados
+- Control de inventario simple con alertas de stock bajo
+- Generador de cotizaciones
+- Reporte de ventas y resumen diario para el dueno
+- Tablero visual con Streamlit
+- Mensajes listos para copiar y enviar al cliente
 
-Ejecutar: python src/menu_negocio.py
+Comandos:
 
-Incluye recordatorios de pedidos, agregar pedidos, marcar entregados, revisar inventario y generar cotizaciones.
+    python src/reiniciar_demo_pedidos.py
+    python src/menu_negocio.py
+    python -m streamlit run src/tablero_visual.py
 
-## Otros proyectos
+## Proyecto 2: Seguimiento de prospectos Domeva
 
-Organizador de archivos, gastos, gestor de tareas, clima, monitor de precios, automatizador, notificador y dashboard con Streamlit.
+Herramienta para registrar negocios contactados, respuestas, interesados y fechas de seguimiento.
+
+- Agregar prospectos desde terminal
+- Actualizar estado y fecha de seguimiento
+- Ver seguimientos de hoy y proximos
+- Tablero visual con Streamlit, filtros y busqueda
+- Datos reales solo en local: data/prospectos.csv esta en .gitignore
+
+Comandos:
+
+    python src/seguimiento_prospectos.py
+    python src/agregar_prospecto.py
+    python src/actualizar_prospecto.py
+    python -m streamlit run src/prospectos_visual.py
+
+## Otros proyectos de practica
+
+- Organizador de archivos
+- Control de gastos
+- Gestor de tareas
+- Clima con API
+- Monitor de precios simulado
 
 ## Estado
 
-Proyecto en progreso. Cada script es una practica aplicada a problemas reales de negocios.
+Proyectos en construccion con datos de ejemplo. La meta es convertirlos en herramientas utiles para negocios reales, sin inventar clientes ni resultados.
