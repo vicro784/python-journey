@@ -1,10 +1,7 @@
 cliente,producto,fecha_entrega,estado,telefono,monto
-Ana,Pastel de chocolate,2026-12-18,entregado,5500000001,450
-Luis,Docena de donas,2026-12-19,entregado,5500000002,280
-María,Caja de galletas,2026-12-17,entregado,5500000003,320
-Pedro,Café para oficina,2026-12-21,pendiente,5500000004,600
-Sofía,Tarta de fresa,2026-12-18,entregado,5500000005,500
-carla,pan dulce surtido,2026-12-19,pendiente,55000000006,350
-juan,caja de galletas,2026-12-19,pendiente,1234556789,0.0
-juan,caja de galletas,2026-12-19,pendiente,1234556789,300.0
-juan,caja de galletas,2026-12-19,entregado,1234556789,300.0
+Maria,Caja de galletas,2026-12-18,pendiente,5550000001,320
+Ana,Pastel de chocolate,2026-12-19,pendiente,5550000002,450
+Luis,Docena de donas,2026-12-20,pendiente,5550000003,280
+Carla,Pan dulce surtido,2026-12-20,pendiente,5550000004,350
+Pedro,Cafe para oficina,2026-12-22,pendiente,5550000005,600
+Sofia,Tarta de fresa,2026-12-19,entregado,5550000006,500
