@@ -117,3 +117,23 @@ resumen = chr(10).join([
     chr(10).join(mensajes) if mensajes else "Sin mensajes por enviar.",
 ])
 st.download_button("Descargar resumen del dueno", resumen, file_name="resumen_dueno.txt", mime="text/plain")
+
+st.sidebar.header("Agregar producto")
+with st.sidebar.form("agregar_producto"):
+    nuevo_producto = st.text_input("Producto nuevo")
+    nueva_cantidad = st.number_input("Cantidad", min_value=0, step=1)
+    nuevo_minimo = st.number_input("Minimo", min_value=0, step=1)
+    nuevo_precio = st.number_input("Precio", min_value=0.0, step=10.0)
+    guardar_producto = st.form_submit_button("Guardar producto")
+
+if guardar_producto:
+    if not nuevo_producto.strip():
+        st.error("Falta el nombre del producto")
+    elif nuevo_precio <= 0:
+        st.error("El precio debe ser mayor a 0")
+    else:
+        with Path("data/inventario.csv").open("a", newline="", encoding="utf-8") as f:
+            escritor = csv.writer(f)
+            escritor.writerow([nuevo_producto.strip(), nueva_cantidad, nuevo_minimo, nuevo_precio])
+        st.success("Producto guardado")
+        st.rerun()
