@@ -54,3 +54,12 @@ for mensaje in mensajes:
 
 salida.write_text("\n".join(mensajes), encoding="utf-8")
 print(f"\nMensajes guardados en {salida}")
+
+def total(pedidos):
+    return sum(float(p.get("monto", 0) or 0) for p in pedidos)
+
+print("\nResumen de dinero pendiente:")
+print(f"Atrasados: ${total(atrasados):,.2f}")
+print(f"Hoy: ${total(hoy_pedidos):,.2f}")
+print(f"Mañana: ${total(manana_pedidos):,.2f}")
+print(f"Futuros: ${total(futuros):,.2f}")
