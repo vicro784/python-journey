@@ -137,3 +137,19 @@ if guardar_producto:
             escritor.writerow([nuevo_producto.strip(), nueva_cantidad, nuevo_minimo, nuevo_precio])
         st.success("Producto guardado")
         st.rerun()
+
+st.sidebar.header("Actualizar inventario")
+if inventario:
+    nombres = [p["producto"] for p in inventario]
+    producto_elegido = st.sidebar.selectbox("Producto a actualizar", nombres)
+    cantidad_nueva = st.sidebar.number_input("Cantidad nueva", min_value=0, step=1)
+    if st.sidebar.button("Actualizar cantidad"):
+        for p in inventario:
+            if p["producto"] == producto_elegido:
+                p["cantidad"] = cantidad_nueva
+        with Path("data/inventario.csv").open("w", newline="", encoding="utf-8") as f:
+            escritor = csv.DictWriter(f, fieldnames=list(inventario[0].keys()))
+            escritor.writeheader()
+            escritor.writerows(inventario)
+        st.success("Inventario actualizado")
+        st.rerun()
