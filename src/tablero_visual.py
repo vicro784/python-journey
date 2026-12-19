@@ -102,3 +102,18 @@ if pendientes:
         st.rerun()
 else:
     st.sidebar.success("No hay pedidos pendientes")
+
+resumen = chr(10).join([
+    f"Resumen del negocio - {hoy}",
+    "",
+    f"Atrasados: {len(atrasados)} | ${total(atrasados):,.2f}",
+    f"Hoy: {len(de_hoy)} | ${total(de_hoy):,.2f}",
+    f"Manana: {len(de_manana)} | ${total(de_manana):,.2f}",
+    f"Pendientes total: {len(pendientes)} | ${total(pendientes):,.2f}",
+    f"Entregados: {len(entregados)} | ${total(entregados):,.2f}",
+    f"Productos bajos: {len(bajos)}",
+    "",
+    "Mensajes listos:",
+    chr(10).join(mensajes) if mensajes else "Sin mensajes por enviar.",
+])
+st.download_button("Descargar resumen del dueno", resumen, file_name="resumen_dueno.txt", mime="text/plain")
