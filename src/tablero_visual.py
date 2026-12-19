@@ -73,14 +73,16 @@ with st.sidebar.form("agregar_pedido"):
     guardar = st.form_submit_button("Guardar pedido")
 
 if guardar:
-    if cliente and producto:
+    if not cliente.strip() or not producto.strip():
+        st.error("Falta cliente o producto")
+    elif monto <= 0:
+        st.error("El monto debe ser mayor a 0")
+    else:
         with Path("data/pedidos.csv").open("a", newline="", encoding="utf-8") as f:
             escritor = csv.writer(f)
-            escritor.writerow([cliente, producto, fecha_entrega.isoformat(), "pendiente", telefono, monto])
+            escritor.writerow([cliente.strip(), producto.strip(), fecha_entrega.isoformat(), "pendiente", telefono.strip(), monto])
         st.success("Pedido guardado")
         st.rerun()
-    else:
-        st.error("Falta cliente o producto")
 
 st.sidebar.header("Marcar entregado")
 if pendientes:
