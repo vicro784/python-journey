@@ -1,0 +1,64 @@
+﻿import csv
+from datetime import date, timedelta
+from pathlib import Path
+
+import streamlit as st
+
+hoy = date.today()
+manana = hoy + timedelta(days=1)
+
+def leer_csv(ruta):
+    with Path(ruta).open(newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+pedidos = leer_csv("data/pedidos.csv")
+inventario = leer_csv("data/inventario.csv")
+
+pendientes = [p for p in pedidos if p["estado"] != "entregado"]
+entregados = [p for p in pedidos if p["estado"] == "entregado"]
+atrasados = [p for p in pendientes if date.fromisoformat(p["fecha_entrega"]) < hoy]
+de_hoy = [p for p in pendientes if date.fromisoformat(p["fecha_entrega"]) == hoy]
+de_manana = [p for p in pendientes if date.fromisoformat(p["fecha_entrega"]) == manana]
+bajos = [p for p in inventario if int(p["cantidad"]) <= int(p["minimo"])]
+
+def total(lista):
+    return sum(float(p.get("monto", 0) or 0) for p in lista)
+
+st.set_page_config(page_title="Tablero del negocio", layout="wide")
+st.title("Tablero del negocio")
+st.caption(f"Resumen del {hoy} | Pedidos, dinero pendiente e inventario")
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Atrasados", len(atrasados), f"${total(atrasados):,.2f}")
+c2.metric("Hoy", len(de_hoy), f"${total(de_hoy):,.2f}")
+c3.metric("Manana", len(de_manana), f"${total(de_manana):,.2f}")
+c4.metric("Dinero pendiente", f"${total(pendientes):,.2f}", f"Entregado ${total(entregados):,.2f}")
+
+st.subheader("Contactar primero")
+if atrasados:
+    for p in atrasados:
+        st.warning(f"{p['cliente']} - {p['producto']} - {p['telefono']}")
+else:
+    st.success("No hay pedidos atrasados.")
+
+tab1, tab2, tab3 = st.tabs(["Pedidos", "Inventario", "Mensajes"])
+
+with tab1:
+    st.dataframe(pendientes)
+
+with tab2:
+    if bajos:
+        st.error(f"Hay {len(bajos)} producto(s) bajos de inventario.")
+    else:
+        st.success("Inventario bien, nada bajo.")
+    st.dataframe(inventario)
+
+with tab3:
+    mensajes = []
+    for p in de_hoy:
+        mensajes.append(f"Hola {p['cliente']}, tu pedido de {p['producto']} es para hoy. ¿A qué hora pasas por él?")
+    for p in de_manana:
+        mensajes.append(f"Hola {p['cliente']}, te recuerdo tu pedido de {p['producto']} para manana.")
+    for p in atrasados:
+        mensajes.append(f"Hola {p['cliente']}, tu pedido de {p['producto']} estaba para el {p['fecha_entrega']}. ¿Quieres que lo reagendemos?")
+    st.text_area("Mensajes listos para copiar", "\n".join(mensajes), height=160)
