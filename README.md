@@ -48,3 +48,9 @@ Comandos:
 ## Estado
 
 Proyectos en construccion con datos de ejemplo. La meta es convertirlos en herramientas utiles para negocios reales, sin inventar clientes ni resultados.
+
+## Mejoras recientes
+- Guia simple para cliente en GUIA_CLIENTE.md
+- Validacion de cliente, producto y monto mayor a 0 en el tablero visual
+- Boton para descargar el resumen del dueno en texto
+- Demo de pedidos reiniciable con datos de ejemplo
