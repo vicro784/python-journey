@@ -153,3 +153,6 @@ if inventario:
             escritor.writerows(inventario)
         st.success("Inventario actualizado")
         st.rerun()
+
+st.download_button("Descargar pedidos CSV", Path("data/pedidos.csv").read_bytes(), file_name="pedidos.csv", mime="text/csv")
+st.download_button("Descargar inventario CSV", Path("data/inventario.csv").read_bytes(), file_name="inventario.csv", mime="text/csv")
