@@ -81,3 +81,22 @@ if guardar:
         st.rerun()
     else:
         st.error("Falta cliente o producto")
+
+st.sidebar.header("Marcar entregado")
+if pendientes:
+    opciones = [
+        f"{i + 1}. {p['cliente']} - {p['producto']} - {p['fecha_entrega']}"
+        for i, p in enumerate(pendientes)
+    ]
+    elegido = st.sidebar.selectbox("Pedido pendiente", opciones)
+    if st.sidebar.button("Marcar como entregado"):
+        indice = opciones.index(elegido)
+        pendientes[indice]["estado"] = "entregado"
+        with Path("data/pedidos.csv").open("w", newline="", encoding="utf-8") as f:
+            escritor = csv.DictWriter(f, fieldnames=list(pedidos[0].keys()))
+            escritor.writeheader()
+            escritor.writerows(pedidos)
+        st.success("Pedido marcado como entregado")
+        st.rerun()
+else:
+    st.sidebar.success("No hay pedidos pendientes")
