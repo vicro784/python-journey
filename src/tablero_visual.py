@@ -57,11 +57,11 @@ with tab2:
 with tab3:
     mensajes = []
     for p in de_hoy:
-        mensajes.append(f"Hola {p['cliente']}, tu pedido de {p['producto']} es para hoy. ¿A qué hora pasas por él?")
+        mensajes.append(f"Hola {p['cliente']}, soy de {nombre_negocio}. Tu pedido de {p['producto']} es para hoy. ¿A qué hora pasas por él?")
     for p in de_manana:
-        mensajes.append(f"Hola {p['cliente']}, te recuerdo tu pedido de {p['producto']} para manana.")
+        mensajes.append(f"Hola {p['cliente']}, soy de {nombre_negocio}. Te recuerdo tu pedido de {p['producto']} para manana.")
     for p in atrasados:
-        mensajes.append(f"Hola {p['cliente']}, tu pedido de {p['producto']} estaba para el {p['fecha_entrega']}. ¿Quieres que lo reagendemos?")
+        mensajes.append(f"Hola {p['cliente']}, soy de {nombre_negocio}. Tu pedido de {p['producto']} estaba para el {p['fecha_entrega']}. ¿Quieres que lo reagendemos?")
     st.text_area("Mensajes listos para copiar", "\n".join(mensajes), height=160)
 
 st.sidebar.header("Agregar pedido")
