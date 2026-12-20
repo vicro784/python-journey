@@ -105,7 +105,7 @@ else:
     st.sidebar.success("No hay pedidos pendientes")
 
 resumen = chr(10).join([
-    f"Resumen del negocio - {hoy}",
+    f"Resumen de {nombre_negocio} - {hoy}",
     "",
     f"Atrasados: {len(atrasados)} | ${total(atrasados):,.2f}",
     f"Hoy: {len(de_hoy)} | ${total(de_hoy):,.2f}",
