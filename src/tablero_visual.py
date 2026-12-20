@@ -76,6 +76,8 @@ with st.sidebar.form("agregar_pedido"):
 if guardar:
     if not cliente.strip() or not producto.strip():
         st.error("Falta cliente o producto")
+    elif telefono.strip() and not (telefono.strip().isdigit() and len(telefono.strip()) == 10):
+        st.error("El telefono debe tener 10 digitos")
     elif monto <= 0:
         st.error("El monto debe ser mayor a 0")
     else:
