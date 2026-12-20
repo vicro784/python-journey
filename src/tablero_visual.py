@@ -25,7 +25,8 @@ def total(lista):
     return sum(float(p.get("monto", 0) or 0) for p in lista)
 
 st.set_page_config(page_title="Tablero del negocio", layout="wide")
-st.title("Tablero del negocio")
+nombre_negocio = "Mi negocio"
+st.title(f"Tablero de {nombre_negocio}")
 st.caption(f"Resumen del {hoy} | Pedidos, dinero pendiente e inventario")
 
 c1, c2, c3, c4 = st.columns(4)
