@@ -166,3 +166,7 @@ if busqueda:
         st.dataframe(encontrados, use_container_width=True)
     else:
         st.info("No se encontraron pedidos")
+
+st.header("Respaldo")
+respaldo = "PEDIDOS\n" + Path("data/pedidos.csv").read_text(encoding="utf-8-sig") + "\nINVENTARIO\n" + Path("data/inventario.csv").read_text(encoding="utf-8-sig")
+st.download_button("Descargar respaldo completo", respaldo, file_name=f"respaldo_{hoy}.txt", mime="text/plain")
