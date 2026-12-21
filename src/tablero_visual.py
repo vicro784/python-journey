@@ -52,8 +52,9 @@ with tab2:
         st.error(f"Hay {len(bajos)} producto(s) bajos de inventario.")
     else:
         st.success("Inventario bien, nada bajo.")
+    valor_inventario = sum(int(p["cantidad"]) * float(p["precio"]) for p in inventario)
+    st.metric("Valor del inventario", f"${valor_inventario:,.2f}")
     st.dataframe(inventario)
-
 with tab3:
     mensajes = []
     for p in de_hoy:
