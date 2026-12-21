@@ -132,6 +132,8 @@ with st.sidebar.form("agregar_producto"):
 if guardar_producto:
     if not nuevo_producto.strip():
         st.error("Falta el nombre del producto")
+    elif any(p["producto"].strip().lower() == nuevo_producto.strip().lower() for p in inventario):
+        st.error("Ese producto ya existe en inventario")
     elif nuevo_precio <= 0:
         st.error("El precio debe ser mayor a 0")
     else:
