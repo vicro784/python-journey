@@ -28,13 +28,13 @@ st.set_page_config(page_title="Tablero del negocio", layout="wide")
 nombre_negocio = "Mi negocio"
 st.title(f"Tablero de {nombre_negocio}")
 st.caption(f"Resumen del {hoy} | Pedidos, dinero pendiente e inventario")
-
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Atrasados", len(atrasados), f"${total(atrasados):,.2f}")
 c2.metric("Hoy", len(de_hoy), f"${total(de_hoy):,.2f}")
 c3.metric("Manana", len(de_manana), f"${total(de_manana):,.2f}")
 c4.metric("Dinero pendiente", f"${total(pendientes):,.2f}", f"Entregado ${total(entregados):,.2f}")
-
+ticket_promedio = total(entregados) / len(entregados) if entregados else 0
+st.metric("Ticket promedio entregado", f"${ticket_promedio:,.2f}")
 st.subheader("Contactar primero")
 if atrasados:
     for p in atrasados:
